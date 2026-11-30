@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Hydrating Serum",
+    "category": "Serum",
+    "description": "30 ml serum with hyaluronic acid and vitamin B5.",
+    "pricePence": 1800,
+    "stock": 0,
+    "imagePath": "/img/serum.png",
+    "imageAlt": "Pink Hydrating Serum bottle with a dropper"
+  },
+  {
+    "name": "Gentle Cleanser",
+    "category": "Cleanser",
+    "description": "120 ml cleanser with rose extract and chamomile.",
+    "pricePence": 1200,
+    "stock": 0,
+    "imagePath": "/img/skincleanser.png",
+    "imageAlt": "Pink tube of Gentle Cleanser"
+  },
+  {
+    "name": "Daily Glow Moisturizer",
+    "category": "Cream",
+    "description": "50 ml moisturizer for daily hydration.",
+    "pricePence": 2200,
+    "stock": 0,
+    "imagePath": "/img/cream.png",
+    "imageAlt": "Pink jar of Daily Glow Moisturizer"
+  },
+  {
+    "name": "Hydrating Lotion",
+    "category": "Lotion",
+    "description": "200 ml hydrating lotion in a pump bottle.",
+    "pricePence": 1600,
+    "stock": 0,
+    "imagePath": "/img/lotion.png",
+    "imageAlt": "Pink Hydrating Lotion bottle with a pump"
+  }
+]

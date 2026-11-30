@@ -35,11 +35,8 @@
     main { display: grid; gap: 1rem; padding-block: 1.5rem 4rem; }
     section { padding: clamp(1.1rem, 4vw, 2.25rem); background: var(--paper); border: 1px solid var(--border); border-radius: 1.15rem; }
     section > p { max-width: 76ch; }
-    .progress, .flow, .exchange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
-    .progress article { padding: .9rem 1rem; border-radius: .7rem; background: #f0f5e9; }
-    .progress article:last-child { background: #fbede6; }
-    .progress h3, .exchange h3 { margin: 0 0 .35rem; }
-    .progress p { margin: 0; }
+    .flow, .exchange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+    .exchange h3 { margin: 0 0 .35rem; }
     .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
     details { border: 1px solid var(--border); border-radius: .7rem; background: var(--cream); }
     details + details { margin-top: .65rem; }
@@ -62,9 +59,11 @@
     .inspector { margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--border); border-radius: .7rem; }
     .inspector label { font-weight: 650; }
     select { margin-left: .5rem; padding: .35rem .65rem; border: 1px solid var(--brown); border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
-    .source-links { margin-top: .85rem; font-size: .95rem; }
+    .reference-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .45rem; padding: 0; list-style: none; }
+    .reference-links li { margin: 0; }
+    .reference-links a { display: block; height: 100%; padding: .45rem .65rem; border: 1px solid var(--border); border-radius: .45rem; background: var(--paper); text-decoration: none; overflow-wrap: anywhere; }
     @media (max-width: 44rem) {
-      .progress, .flow, .exchange { grid-template-columns: 1fr; }
+      .flow, .exchange { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -78,7 +77,6 @@
   </header>
   <nav aria-label="Report sections">
     <ul class="wrap">
-      <li><a href="#status">Status</a></li>
       <li><a href="#architecture">Technology</a></li>
       <li><a href="#crud">CRUD evidence</a></li>
       <li><a href="#inspect">Network and logs</a></li>
@@ -88,20 +86,6 @@
     </ul>
   </nav>
   <main class="wrap">
-    <section id="status">
-      <h2>Assignment status</h2>
-      <div class="progress">
-        <article>
-          <h3>Verified locally</h3>
-          <p>Real SQLite CRUD, restart persistence, catalogue import, API permissions, validation, request logging, and rate limiting.</p>
-        </article>
-        <article>
-          <h3>Pending online verification</h3>
-          <p>Publish the service, import the product catalogue, check the same product on two physical devices, and confirm it remains after a hosting restart.</p>
-        </article>
-      </div>
-    </section>
-
     <section id="architecture">
       <h2>Why these technologies?</h2>
       <dl>
@@ -127,7 +111,6 @@
           <div class="detail-body"><p>Stores each product in a row on disk. A row holds the ID, name, category, description, price in pence, stock, image path, and image description.</p></div>
         </details>
       </div>
-      <p class="source-links"><a href="https://www.sqlite.org/whentouse.html">When to use SQLite</a> · <a href="https://nodejs.org/api/sqlite.html">Node.js SQLite reference</a> · <a href="https://expressjs.com/en/guide/routing.html">Express routing</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Browser Fetch API</a></p>
     </section>
 
     <section id="crud">
@@ -181,7 +164,6 @@ Location: /api/products/1
 }</code></pre></div>
         </div>
       </div>
-      <p class="source-links"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">HTTP status codes</a></p>
     </section>
 
     <section id="inspect">
@@ -206,12 +188,12 @@ Location: /api/products/1
           <p>The fields are time in UTC, method, route, status, and duration in milliseconds. Match the method, route, and status to the browser entry. A route such as <code>/api/products/:id</code> stands for a product URL with a number in it.</p>
         </div>
       </details>
-      <p class="source-links"><a href="https://developer.chrome.com/docs/devtools/network/">Chrome Network panel guide</a> · <a href="https://render.com/docs/logging">Render logs</a></p>
     </section>
 
     <section id="deployment">
       <h2>Publish the shop and keep its data</h2>
       <p>Both devices open the same public HTTPS URL. One Express service reads one SQLite file on a mounted disk. Browser refreshes reread that database. Restarts reuse the same file. <code>DB_PATH</code> is the setting that tells Express where the file lives.</p>
+      <p>Deploying to Render, importing the catalogue, and checking it on two devices after restarting the service are still to do.</p>
       <details open>
         <summary>1. Create the Render service</summary>
         <div class="detail-body">
@@ -220,7 +202,6 @@ Location: /api/products/1
             <li>In Render, choose <strong>New → Blueprint</strong>, connect the repository, and select its branch. Review and approve the paid Starter service and its 1 GB persistent disk.</li>
             <li>Wait for the service to go live. The Blueprint uses <code>npm ci</code> to install the locked dependencies, <code>npm start</code> to run Express, and <code>/var/data/skins.sqlite</code> on the disk to store products.</li>
           </ol>
-          <p class="source-links"><a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop">Publish with GitHub Desktop</a> · <a href="https://render.com/docs/infrastructure-as-code">Render Blueprints</a> · <a href="https://render.com/docs/disks">Persistent disks</a> · <a href="https://render.com/pricing">Render pricing</a></p>
         </div>
       </details>
       <details>
@@ -233,7 +214,6 @@ Location: /api/products/1
 REPLACE_THIS_LINE_WITH_YOUR_JSON_LIST
 SKINS_PRODUCTS</code></pre>
           <p>The importer validates the entire list and only fills an empty catalogue. SQLite gives the imported rows IDs on the hosted service. The local verification checked a successful import, an invalid list, and an attempt to import again.</p>
-          <p class="source-links"><a href="https://render.com/docs/ssh">Render dashboard shell</a></p>
         </div>
       </details>
       <details>
@@ -244,7 +224,6 @@ SKINS_PRODUCTS</code></pre>
             <li>Record the live URL, device types, and product you checked. Save a screenshot from each device if your teacher wants evidence.</li>
             <li>In Render, choose <strong>Manual Deploy → Restart service</strong>. When it is live again, refresh both devices and confirm the same record remains. This verifies the hosted disk with your actual service.</li>
           </ol>
-          <p class="source-links"><a href="https://render.com/docs/deploys#restarting-a-service">Restarting a Render service</a></p>
         </div>
       </details>
     </section>
@@ -263,7 +242,6 @@ SKINS_PRODUCTS</code></pre>
           </tbody>
         </table>
       </div>
-      <p class="source-links"><a href="https://expressjs.com/en/advanced/best-practice-security.html">Express security practices</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL safety</a> · <a href="https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP resource limits</a> · <a href="https://express-rate-limit.mintlify.app/reference/configuration">Rate limit settings</a> · <a href="https://render.com/docs/configure-environment-variables">Render secret settings</a></p>
     </section>
 
     <section id="appearance">
@@ -275,6 +253,31 @@ SKINS_PRODUCTS</code></pre>
         <li>The local shop puts the editor on the same page and refreshes the cards after a successful change. The online shop shows the product catalogue for visitors to browse.</li>
       </ul>
     </section>
+    <details id="documentation">
+      <summary>Documentation</summary>
+      <div class="detail-body">
+        <ul class="reference-links">
+          <li><a href="https://www.sqlite.org/whentouse.html">When to use SQLite</a></li>
+          <li><a href="https://nodejs.org/api/sqlite.html">Node.js SQLite reference</a></li>
+          <li><a href="https://expressjs.com/en/guide/routing.html">Express routing</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Browser Fetch API</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">HTTP status codes</a></li>
+          <li><a href="https://developer.chrome.com/docs/devtools/network/">Chrome Network panel guide</a></li>
+          <li><a href="https://render.com/docs/logging">Render logs</a></li>
+          <li><a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop">Publish with GitHub Desktop</a></li>
+          <li><a href="https://render.com/docs/infrastructure-as-code">Render Blueprints</a></li>
+          <li><a href="https://render.com/docs/disks">Persistent disks</a></li>
+          <li><a href="https://render.com/pricing">Render pricing</a></li>
+          <li><a href="https://render.com/docs/ssh">Render dashboard shell</a></li>
+          <li><a href="https://render.com/docs/deploys#restarting-a-service">Restarting a Render service</a></li>
+          <li><a href="https://expressjs.com/en/advanced/best-practice-security.html">Express security practices</a></li>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL safety</a></li>
+          <li><a href="https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP resource limits</a></li>
+          <li><a href="https://express-rate-limit.mintlify.app/reference/configuration">Rate limit settings</a></li>
+          <li><a href="https://render.com/docs/configure-environment-variables">Render secret settings</a></li>
+        </ul>
+      </div>
+    </details>
   </main>
   <script>
     const originalProduct = {

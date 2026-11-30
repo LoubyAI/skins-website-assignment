@@ -1,7 +1,10 @@
-const category = document.querySelector('#category')
+const categoryFilter = document.querySelector('#category-filter')
 const grid = document.querySelector('#product-grid')
+const catalogueMessage = document.querySelector('#catalogue-message')
 const catalogueStatus = document.querySelector('#catalogue-status')
 const template = document.querySelector('#product-card')
+const manage = document.querySelector('#manage-products')
+const firstProduct = document.querySelector('#add-first-product')
 const editor = document.querySelector('#product-editor')
 const picker = document.querySelector('#product-choice')
 const form = document.querySelector('#product-form')
@@ -14,11 +17,17 @@ const pounds = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GB
 let products = []
 
 function showProducts() {
-  const matching = products.filter(product => !category.value || product.category === category.value)
+  const category = categoryFilter.querySelector(':checked').value
+  const matching = products.filter(product => !category || product.category === category)
+  catalogueMessage.classList.toggle('is-empty', matching.length === 0)
+  firstProduct.hidden = products.length > 0 || manage.hidden
+
   if (products.length === 0) {
     catalogueStatus.textContent = 'No products yet.'
+  } else if (matching.length === 0) {
+    catalogueStatus.textContent = 'No products in this category.'
   } else {
-    catalogueStatus.textContent = matching.length === 0 ? 'No products in this category.' : ''
+    catalogueStatus.textContent = `${matching.length} ${matching.length === 1 ? 'product' : 'products'}`
   }
 
   const cards = matching.map(product => {
@@ -45,13 +54,13 @@ async function loadProducts() {
     }
     if (!response.ok) throw new Error('The catalogue request failed.')
     products = await response.json()
-    showProducts()
-    category.disabled = false
+    categoryFilter.disabled = false
     if (response.headers.get('X-Product-Editing') === 'enabled') {
-      editor.hidden = false
+      manage.hidden = false
       showChoices()
       setBusy(false)
     }
+    showProducts()
   } catch {
     catalogueStatus.textContent = 'Products could not load. Refresh the page to try again.'
   }
@@ -96,7 +105,17 @@ function setBusy(busy) {
   fields.disabled = busy
 }
 
-category.addEventListener('change', showProducts)
+function setEditorOpen(open) {
+  editor.hidden = !open
+  manage.setAttribute('aria-expanded', String(open))
+}
+
+categoryFilter.addEventListener('change', showProducts)
+manage.addEventListener('click', () => setEditorOpen(editor.hidden))
+firstProduct.addEventListener('click', () => {
+  setEditorOpen(true)
+  form.elements.namedItem('name').focus()
+})
 picker.addEventListener('change', () => {
   showForm()
   editorStatus.textContent = ''
@@ -113,7 +132,8 @@ form.addEventListener('submit', async event => {
   try {
     const product = await saveProduct(id ? 'PATCH' : 'POST', id, data)
     products = id ? products.map(item => item.id === product.id ? product : item) : [...products, product]
-    if (category.value && category.value !== product.category) category.value = ''
+    const category = categoryFilter.querySelector(':checked').value
+    if (category && category !== product.category) categoryFilter.querySelector('[value=""]').checked = true
     showChoices(product.id)
     showProducts()
     editorStatus.textContent = id ? 'Changes saved.' : 'Product added.'

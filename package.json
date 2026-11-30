@@ -1,0 +1,17 @@
+{
+  "name": "skins-database-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0 <25"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "import:products": "node scripts/import-products.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.5"
+  }
+}

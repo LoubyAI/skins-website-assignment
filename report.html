@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skins | Website and database report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #302226;
+      --muted: #65535d;
+      --lilac: #f4e8f6;
+      --cream: #fdf8f1;
+      --paper: #fffdf9;
+      --rose: #e19e97;
+      --border: #d9c4cf;
+      --brown: #533e3c;
+      --link: #704351;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--lilac); font: 1rem/1.6 system-ui, sans-serif; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--link); outline-offset: 4px; }
+    .wrap { width: min(70rem, calc(100% - 2rem)); margin-inline: auto; }
+    .intro { padding: clamp(2rem, 6vw, 4rem) 0 2rem; background: var(--cream); border-top: .45rem solid var(--rose); }
+    .project { margin: 0 0 .25rem; color: var(--muted); font-weight: 650; }
+    h1, h2 { margin: 0; font-family: Georgia, serif; font-weight: 500; line-height: 1.1; }
+    h1 { max-width: 16ch; font-size: clamp(2.6rem, 7vw, 5.5rem); }
+    h2 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
+    h3 { margin: 1.6rem 0 .5rem; font-size: 1.05rem; }
+    p { margin: .65rem 0 0; }
+    .intro p:not(.project) { max-width: 56ch; font-size: 1.08rem; }
+    nav { border-block: 1px solid var(--border); background: var(--paper); }
+    nav ul { display: flex; flex-wrap: wrap; gap: .55rem 1.4rem; padding: .8rem 0; margin: 0; list-style: none; }
+    main { display: grid; gap: 1rem; padding-block: 1.5rem 4rem; }
+    section { padding: clamp(1.1rem, 4vw, 2.25rem); background: var(--paper); border: 1px solid var(--border); border-radius: 1.15rem; }
+    section > p { max-width: 76ch; }
+    .progress, .flow, .exchange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1rem; }
+    .progress article { padding: .9rem 1rem; border-radius: .7rem; background: #f0f5e9; }
+    .progress article:last-child { background: #fbede6; }
+    .progress h3, .exchange h3 { margin: 0 0 .35rem; }
+    .progress p { margin: 0; }
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
+    details { border: 1px solid var(--border); border-radius: .7rem; background: var(--cream); }
+    details + details { margin-top: .65rem; }
+    .flow details { margin: 0; }
+    summary { padding: .65rem .85rem; font-weight: 650; cursor: pointer; }
+    .detail-body { padding: 0 .85rem .85rem; }
+    .detail-body > :first-child { margin-top: 0; }
+    dl { margin-block: .8rem; }
+    dt { margin-top: .5rem; font-weight: 700; }
+    dd { margin-left: 0; }
+    li + li { margin-top: .35rem; }
+    nav li + li { margin: 0; }
+    ol, ul { padding-left: 1.45rem; }
+    .table-frame { overflow-x: auto; margin-top: 1rem; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .95rem; }
+    th, td { padding: .6rem .75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--brown); background: var(--lilac); }
+    code { font: .92em ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    pre { margin: .4rem 0 0; padding: .75rem; background: #f5ebef; border-radius: .55rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .inspector { margin-top: 1.25rem; padding: 1rem; border: 1px solid var(--border); border-radius: .7rem; }
+    .inspector label { font-weight: 650; }
+    select { margin-left: .5rem; padding: .35rem .65rem; border: 1px solid var(--brown); border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
+    .source-links { margin-top: .85rem; font-size: .95rem; }
+    @media (max-width: 44rem) {
+      .progress, .flow, .exchange { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="intro">
+    <div class="wrap">
+      <p class="project">Skins · School assignment</p>
+      <h1>How the shop works</h1>
+      <p>From a product form in the browser to a record saved on disk. Explore the real API results, security checks, and steps for putting the shop online.</p>
+    </div>
+  </header>
+  <nav aria-label="Report sections">
+    <ul class="wrap">
+      <li><a href="#status">Status</a></li>
+      <li><a href="#architecture">Technology</a></li>
+      <li><a href="#crud">CRUD evidence</a></li>
+      <li><a href="#inspect">Network and logs</a></li>
+      <li><a href="#deployment">Deployment</a></li>
+      <li><a href="#security">Security</a></li>
+      <li><a href="#appearance">Shop experience</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <section id="status">
+      <h2>Assignment status</h2>
+      <div class="progress">
+        <article>
+          <h3>Verified locally</h3>
+          <p>Real SQLite CRUD, restart persistence, catalogue import, API permissions, validation, request logging, and rate limiting.</p>
+        </article>
+        <article>
+          <h3>Pending online verification</h3>
+          <p>Publish the service, import the product catalogue, check the same product on two physical devices, and confirm it remains after a hosting restart.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Why these technologies?</h2>
+      <dl>
+        <dt>SQLite stores product records</dt>
+        <dd>One file holds the catalogue. It is easy to run locally and suits a small shop with one server. SQLite allows one writer at a time. A shared database server such as PostgreSQL makes more sense if several app servers need to write at once.</dd>
+        <dt>Node.js runs JavaScript on the server</dt>
+        <dd>We can use JavaScript on both sides of the website. This project uses Node 24 and its built-in SQLite module, which keeps database setup small.</dd>
+        <dt>Express connects the browser to the catalogue</dt>
+        <dd>Express serves the HTML, CSS, and images. It also sends requests such as <code>GET /api/products</code> to the code that reads SQLite.</dd>
+      </dl>
+      <h3>Follow a product request</h3>
+      <div class="flow">
+        <details open>
+          <summary>Browser</summary>
+          <div class="detail-body"><p>Runs <code>fetch()</code>, displays the returned products, and filters the cards by category. The local editor sends the values you enter.</p></div>
+        </details>
+        <details>
+          <summary>Express server</summary>
+          <div class="detail-body"><p>Matches the request to a route, checks rules and permissions, runs a database query, and sends a status code and response.</p></div>
+        </details>
+        <details>
+          <summary>SQLite database</summary>
+          <div class="detail-body"><p>Stores each product in a row on disk. A row holds the ID, name, category, description, price in pence, stock, image path, and image description.</p></div>
+        </details>
+      </div>
+      <p class="source-links"><a href="https://www.sqlite.org/whentouse.html">When to use SQLite</a> · <a href="https://nodejs.org/api/sqlite.html">Node.js SQLite reference</a> · <a href="https://expressjs.com/en/guide/routing.html">Express routing</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">Browser Fetch API</a></p>
+    </section>
+
+    <section id="crud">
+      <h2>CRUD evidence</h2>
+      <p>CRUD means create, read, update, and delete. On November 30, 2026, the local checks created <strong>Assignment Hydrating Serum</strong> as record <code>1</code> in a temporary SQLite file. Express handled real HTTP requests and SQLite saved real rows. The temporary file kept the shop catalogue separate from the checks.</p>
+      <div class="table-frame" tabindex="0" role="region" aria-label="CRUD results">
+        <table>
+          <thead><tr><th scope="col">Action</th><th scope="col">Request</th><th scope="col">Result</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Create</th><td><code>POST /api/products</code></td><td><code>201 Created</code></td><td>Saved the serum at £14.99 with five in stock.</td></tr>
+            <tr><th scope="row">Read</th><td><code>GET /api/products/1</code></td><td><code>200 OK</code></td><td>Returned the same product by its assigned ID.</td></tr>
+            <tr><th scope="row">Update</th><td><code>PATCH /api/products/1</code></td><td><code>200 OK</code></td><td>SQLite contained <code>1799</code> pence and stock <code>0</code>. The row still had those values after a restart.</td></tr>
+            <tr><th scope="row">Delete</th><td><code>DELETE /api/products/1</code></td><td><code>204 No Content</code></td><td>A later read returned <code>404</code>, including after another restart.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="inspector">
+        <label for="operation">Explore a captured local request</label>
+        <select id="operation">
+          <option value="create">Create</option>
+          <option value="read">Read</option>
+          <option value="update">Update</option>
+          <option value="remove">Delete</option>
+        </select>
+        <p id="operation-result" role="status"><strong>201 Created.</strong> The response included the location of the new record.</p>
+        <div class="exchange">
+          <div><h3>Request</h3><pre><code id="example-request">POST /api/products
+Content-Type: application/json
+
+{
+  "name": "Assignment Hydrating Serum",
+  "category": "Serum",
+  "description": "A product used for the database verification.",
+  "pricePence": 1499,
+  "stock": 5,
+  "imagePath": "/img/serum.png",
+  "imageAlt": "A hydrating serum bottle"
+}</code></pre></div>
+          <div><h3>Response</h3><pre><code id="example-response">201 Created
+Location: /api/products/1
+
+{
+  "id": 1,
+  "name": "Assignment Hydrating Serum",
+  "category": "Serum",
+  "description": "A product used for the database verification.",
+  "pricePence": 1499,
+  "stock": 5,
+  "imagePath": "/img/serum.png",
+  "imageAlt": "A hydrating serum bottle"
+}</code></pre></div>
+        </div>
+      </div>
+      <p class="source-links"><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">HTTP status codes</a></p>
+    </section>
+
+    <section id="inspect">
+      <h2>Inspect requests and logs</h2>
+      <details open>
+        <summary>In the browser’s Network tab</summary>
+        <div class="detail-body">
+          <ol>
+            <li>Run <code>npm.cmd start</code> and open the <a href="http://127.0.0.1:3000/shop.html">local shop</a>. Press <kbd>F12</kbd> and choose <strong>Network</strong>.</li>
+            <li>Choose <strong>Fetch/XHR</strong>, enable <strong>Preserve log</strong>, and refresh. Select the <code>products</code> request. Under <strong>Headers → General</strong>, find the URL, request method <code>GET</code>, and status <code>200</code>.</li>
+            <li>Open <strong>Response</strong> to read the JSON product list. In the browser check, the empty catalogue returned <code>[]</code> with status <code>200</code>. JSON is a text format for structured data.</li>
+            <li>Add or edit a product in <strong>Manage products</strong>. Click the resulting <code>POST</code> or <code>PATCH</code> request. <strong>Payload</strong> shows what the browser sent. <strong>Response</strong> shows what the server saved.</li>
+            <li>For a disposable product, delete it and inspect the <code>204</code> response. A successful <code>204</code> has an empty response body.</li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary>In the server logs</summary>
+        <div class="detail-body">
+          <p>Watch the PowerShell window that started the server. After deployment, open the Render service and choose <strong>Logs</strong>. A local log from the CRUD check looked like this.</p>
+          <pre><code>[2026-11-30T19:00:46.150Z] POST /api/products 201 31ms</code></pre>
+          <p>The fields are time in UTC, method, route, status, and duration in milliseconds. Match the method, route, and status to the browser entry. A route such as <code>/api/products/:id</code> stands for a product URL with a number in it.</p>
+        </div>
+      </details>
+      <p class="source-links"><a href="https://developer.chrome.com/docs/devtools/network/">Chrome Network panel guide</a> · <a href="https://render.com/docs/logging">Render logs</a></p>
+    </section>
+
+    <section id="deployment">
+      <h2>Publish the shop and keep its data</h2>
+      <p>Both devices open the same public HTTPS URL. One Express service reads one SQLite file on a mounted disk. Browser refreshes reread that database. Restarts reuse the same file. <code>DB_PATH</code> is the setting that tells Express where the file lives.</p>
+      <details open>
+        <summary>1. Create the Render service</summary>
+        <div class="detail-body">
+          <ol>
+            <li>In GitHub Desktop, choose <strong>File → Add Local Repository</strong>, open this project folder, and click <strong>Publish repository</strong>. Keep the repository private and grant Render access when you connect it. The repository includes <code>render.yaml</code> and <code>package-lock.json</code>. Git ignores the local database, dependencies, and <code>.env</code> files.</li>
+            <li>In Render, choose <strong>New → Blueprint</strong>, connect the repository, and select its branch. Review and approve the paid Starter service and its 1 GB persistent disk.</li>
+            <li>Wait for the service to go live. The Blueprint uses <code>npm ci</code> to install the locked dependencies, <code>npm start</code> to run Express, and <code>/var/data/skins.sqlite</code> on the disk to store products.</li>
+          </ol>
+          <p class="source-links"><a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop">Publish with GitHub Desktop</a> · <a href="https://render.com/docs/infrastructure-as-code">Render Blueprints</a> · <a href="https://render.com/docs/disks">Persistent disks</a> · <a href="https://render.com/pricing">Render pricing</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>2. Copy in your own products</summary>
+        <div class="detail-body">
+          <p>Add the products you want to publish in the local shop. With the local server running, copy the product list from its API using PowerShell.</p>
+          <pre><code>(Invoke-WebRequest -UseBasicParsing http://127.0.0.1:3000/api/products).Content | Set-Clipboard</code></pre>
+          <p>Open <strong>Shell</strong> on your Render service. Paste these three lines, replacing the middle line with the JSON from your clipboard. Your Render account provides permission to use this shell. The shop itself gives online visitors read access.</p>
+          <pre><code>npm run import:products &lt;&lt;'SKINS_PRODUCTS'
+REPLACE_THIS_LINE_WITH_YOUR_JSON_LIST
+SKINS_PRODUCTS</code></pre>
+          <p>The importer validates the entire list and only fills an empty catalogue. SQLite gives the imported rows IDs on the hosted service. The local verification checked a successful import, an invalid list, and an attempt to import again.</p>
+          <p class="source-links"><a href="https://render.com/docs/ssh">Render dashboard shell</a></p>
+        </div>
+      </details>
+      <details>
+        <summary>3. Verify two devices and a hosting restart</summary>
+        <div class="detail-body">
+          <ol>
+            <li>Open the live service URL ending in <code>/shop.html</code> on a computer and a phone. Compare a product name, price, and stock status. Mobile data gives you a separate network for the phone check.</li>
+            <li>Record the live URL, device types, and product you checked. Save a screenshot from each device if your teacher wants evidence.</li>
+            <li>In Render, choose <strong>Manual Deploy → Restart service</strong>. When it is live again, refresh both devices and confirm the same record remains. This verifies the hosted disk with your actual service.</li>
+          </ol>
+          <p class="source-links"><a href="https://render.com/docs/deploys#restarting-a-service">Restarting a Render service</a></p>
+        </div>
+      </details>
+    </section>
+
+    <section id="security">
+      <h2>Security review</h2>
+      <div class="table-frame" tabindex="0" role="region" aria-label="Security review and verified results">
+        <table>
+          <thead><tr><th scope="col">Area</th><th scope="col">Protection</th><th scope="col">Local evidence</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Input validation</th><td>The server checks allowed fields, types, lengths, price, stock, and image paths. SQL receives values separately from commands. JSON is limited to 8 KB.</td><td>Negative prices, fractional stock, invalid images, unknown fields, and malformed JSON returned <code>400</code>. Oversized input returned <code>413</code>.</td></tr>
+            <tr><th scope="row">Secrets and files</th><td>The site uses no credentials. Keep any future credentials in the hosting dashboard’s environment settings. The database must sit outside the public directory. Production requires an explicit <code>DB_PATH</code>.</td><td>Database and <code>.env</code> URLs returned <code>404</code>. Startup rejected a database inside <code>public</code> and production without a path.</td></tr>
+            <tr><th scope="row">Permissions</th><td>Only the local editor can send writes to the API. Hosted catalogue setup uses the account-protected shell. The online shop serves product reads.</td><td>Production rejected create, update, and delete with <code>403</code>. The local editor also rejected foreign-origin and forwarded write requests.</td></tr>
+            <tr><th scope="row">Rate limiting</th><td>Added a limit of 120 API requests per minute per client address on one server. A rate limit gives each client a request allowance.</td><td>Request 121 returned <code>429</code> with <code>Retry-After</code>. Another address still got <code>200</code> in the local proxy simulation.</td></tr>
+            <tr><th scope="row">Request logs</th><td>Added API logs containing the time, HTTP method, route, status, and duration.</td><td>The logged status matched the response. Product contents stayed out of the log.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="source-links"><a href="https://expressjs.com/en/advanced/best-practice-security.html">Express security practices</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">OWASP SQL safety</a> · <a href="https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/">OWASP resource limits</a> · <a href="https://express-rate-limit.mintlify.app/reference/configuration">Rate limit settings</a> · <a href="https://render.com/docs/configure-environment-variables">Render secret settings</a></p>
+    </section>
+
+    <section id="appearance">
+      <h2>How the back end affects the shop</h2>
+      <ul>
+        <li>The original homepage, stylesheet, and images keep their design. The separate shop page uses the same colours and product images.</li>
+        <li>Product cards show saved data and reflect updates to prices and stock. The category filter responds inside the browser without a new network request.</li>
+        <li>Loading, empty, invalid input, and rate limit messages tell you what the shop is doing or how to recover.</li>
+        <li>The local shop puts the editor on the same page and refreshes the cards after a successful change. The online shop shows the product catalogue for visitors to browse.</li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const originalProduct = {
+      name: 'Assignment Hydrating Serum',
+      category: 'Serum',
+      description: 'A product used for the database verification.',
+      pricePence: 1499,
+      stock: 5,
+      imagePath: '/img/serum.png',
+      imageAlt: 'A hydrating serum bottle',
+    }
+    const createdProduct = { id: 1, ...originalProduct }
+    const changedFields = { pricePence: 1799, stock: 0 }
+    const json = record => JSON.stringify(record, null, 2)
+    const examples = {
+      create: {
+        outcome: '201 Created. The response included the location of the new record.',
+        request: 'POST /api/products\nContent-Type: application/json\n\n' + json(originalProduct),
+        response: '201 Created\nLocation: /api/products/1\n\n' + json(createdProduct),
+      },
+      read: {
+        outcome: '200 OK. The server read the saved record by its ID.',
+        request: 'GET /api/products/1',
+        response: '200 OK\n\n' + json(createdProduct),
+      },
+      update: {
+        outcome: '200 OK. The record now costs £17.99 and shows as out of stock.',
+        request: 'PATCH /api/products/1\nContent-Type: application/json\n\n' + json(changedFields),
+        response: '200 OK\n\n' + json({ ...createdProduct, ...changedFields }),
+      },
+      remove: {
+        outcome: '204 No Content. A follow-up read got 404 because the row was gone.',
+        request: 'DELETE /api/products/1',
+        response: '204 No Content\n\n(empty response body)',
+      },
+    }
+    const operation = document.querySelector('#operation')
+    operation.addEventListener('change', () => {
+      const example = examples[operation.value]
+      document.querySelector('#operation-result').textContent = example.outcome
+      document.querySelector('#example-request').textContent = example.request
+      document.querySelector('#example-response').textContent = example.response
+    })
+  </script>
+</body>
+</html>

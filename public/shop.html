@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop | Skins</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/shop.css">
+  <script src="/shop.js" defer></script>
+</head>
+<body class="store-page">
+  <div class="store-banner">Free shipping on orders over £100</div>
+  <header class="store-header">
+    <a class="store-brand" href="/">Skins</a>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a class="n" href="/">Home</a></li>
+        <li><a class="n" href="/shop.html" aria-current="page">Shop</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main class="store-main">
+    <div class="store-title">
+      <h1>Shop skincare</h1>
+    </div>
+    <details id="product-editor" class="editor-panel" hidden>
+      <summary>Manage products</summary>
+      <div class="store-toolbar">
+        <label for="product-choice">Choose a product</label>
+        <select id="product-choice" disabled>
+          <option value="">New product</option>
+        </select>
+      </div>
+      <p id="editor-status" class="store-status" role="status"></p>
+      <form id="product-form" class="editor-form">
+        <fieldset class="editor-fields" disabled>
+          <label>Product name
+            <input name="name" required maxlength="100">
+          </label>
+          <label>Category
+            <select name="category" required>
+              <option value="">Choose category</option>
+              <option>Serum</option>
+              <option>Cleanser</option>
+              <option>Cream</option>
+              <option>Lotion</option>
+            </select>
+          </label>
+          <label class="editor-wide">Description
+            <textarea name="description" rows="3" required maxlength="500"></textarea>
+          </label>
+          <label>Price (£)
+            <input type="number" name="price" min="0" max="999999.99" step="0.01" required>
+          </label>
+          <label>Stock quantity
+            <input type="number" name="stock" min="0" max="999999" step="1" required>
+          </label>
+          <label>Product image
+            <select name="imagePath" required>
+              <option value="">Choose image</option>
+              <option value="/img/serum.png">Serum</option>
+              <option value="/img/skincleanser.png">Cleanser</option>
+              <option value="/img/cream.png">Cream</option>
+              <option value="/img/lotion.png">Lotion</option>
+            </select>
+          </label>
+          <label>Image description
+            <input name="imageAlt" required maxlength="120">
+          </label>
+          <div class="editor-actions editor-wide">
+            <button type="submit">Add product</button>
+            <button type="button" id="delete-product" hidden>Delete product</button>
+          </div>
+        </fieldset>
+      </form>
+    </details>
+    <div class="store-toolbar">
+      <label for="category">Category</label>
+      <select id="category" disabled>
+        <option value="">All products</option>
+        <option>Serum</option>
+        <option>Cleanser</option>
+        <option>Cream</option>
+        <option>Lotion</option>
+      </select>
+    </div>
+    <p id="catalogue-status" class="store-status" role="status">Loading products…</p>
+    <div id="product-grid" class="product-grid"></div>
+    <template id="product-card">
+      <article class="store-card">
+        <img class="store-image" width="360" height="300" loading="lazy" alt="">
+        <div class="store-card-content">
+          <p class="store-category"></p>
+          <h2></h2>
+          <p class="store-description"></p>
+          <div class="store-card-details">
+            <p class="store-price"></p>
+            <p class="store-stock"></p>
+          </div>
+        </div>
+      </article>
+    </template>
+    <noscript><p class="store-status">Enable JavaScript to load the product catalogue.</p></noscript>
+  </main>
+  <footer class="store-footer"><a href="/">Skins</a></footer>
+</body>
+</html>

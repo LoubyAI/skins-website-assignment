@@ -1,0 +1,51 @@
+name: Publish Skins website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - uses: actions/configure-pages@v5
+      - run: node scripts/build-pages.js pages-site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Show website links
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          site_url="${PAGE_URL%/}"
+          {
+            printf '### Skins website\n\n'
+            printf -- '- [Assignment front page and interactive report](%s/)\n' "$site_url"
+            printf -- '- [Skins homepage](%s/skins/)\n' "$site_url"
+            printf -- '- [Product catalogue](%s/skins/shop.html)\n' "$site_url"
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skins | Back-End Development Report</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffbf8;
+      --cream: #f5eadb;
+      --lilac: #f4e8f6;
+      --rose: #e19e97;
+      --line: #ddc6ca;
+      --ink: #332323;
+      --muted: #664e53;
+      --brown: #533e3c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--lilac); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    a { color: #6d3c4a; text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid #6d3c4a; outline-offset: 4px; }
+    .wrap { width: min(72rem, calc(100% - 2rem)); margin-inline: auto; }
+    .site-header { background: var(--paper); border-top: 5px solid var(--rose); border-bottom: 1px solid var(--line); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: .7rem; }
+    .wordmark { color: var(--brown); font: 1.8rem/1 Georgia, serif; }
+    .site-header a { font-size: .9rem; }
+    main { padding-block: clamp(1.25rem, 3vw, 2rem) 3rem; }
+    h1, h2 { margin: 0; color: var(--brown); font-family: Georgia, serif; font-weight: 400; line-height: 1.1; }
+    h1 { max-width: 13ch; font-size: clamp(2.5rem, 5.5vw, 4.85rem); letter-spacing: -.045em; }
+    h2 { font-size: clamp(1.85rem, 4vw, 2.5rem); }
+    h3, h4 { margin: 1.15rem 0 .35rem; font-size: 1.05rem; line-height: 1.35; }
+    p { margin: .6rem 0 0; }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); margin-bottom: 1.25rem; background: var(--cream); border: 1px solid var(--line); border-radius: 1.25rem; overflow: hidden; }
+    .hero-copy { align-self: center; padding: clamp(1.2rem, 4vw, 2.75rem); }
+    .hero-copy p { max-width: 45ch; color: var(--muted); }
+    .hero img { display: block; width: 100%; height: 100%; min-height: 16rem; object-fit: cover; object-position: 58% center; }
+    .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1rem; margin-top: 1.15rem; }
+    .hero-links a { display: inline-flex; align-items: center; min-height: 2.65rem; padding: .4rem .9rem; border: 1px solid var(--brown); border-radius: 100vmax; text-decoration: none; }
+    .shop-link { background: var(--brown); color: var(--paper); }
+    .report-frame, .learning { margin-bottom: 1rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); overflow: clip; }
+    .report-frame > h2 { padding: .85rem 1.1rem; border-bottom: 1px solid var(--line); }
+    .report-layout { display: grid; grid-template-columns: minmax(12rem, .32fr) minmax(0, 1fr); }
+    .report-sidebar { padding: .65rem; border-right: 1px solid var(--line); background: #f9f1f6; }
+    .report-sidebar ol { position: sticky; top: 1rem; display: grid; gap: .25rem; margin: 0; padding: 0; list-style: none; }
+    .report-sidebar li { margin: 0; }
+    .report-sidebar a { display: flex; align-items: baseline; gap: .5rem; min-height: 2.65rem; padding: .55rem .65rem; border-radius: .5rem; color: var(--brown); text-decoration: none; }
+    .report-sidebar a:hover { background: var(--cream); }
+    .report-sidebar a[aria-current] { background: var(--brown); color: var(--paper); font-weight: 700; }
+    .report-panels { min-width: 0; }
+    .report-chapter { min-width: 0; padding: clamp(1rem, 3vw, 1.5rem); scroll-margin-top: 1rem; }
+    .report-chapter:not([hidden]) + .report-chapter:not([hidden]) { border-top: 1px solid var(--line); }
+    .report-chapter > h3 { margin: 0 0 .65rem; color: var(--brown); font: 400 clamp(1.55rem, 3.2vw, 2.15rem)/1.15 Georgia, serif; }
+    .learning { padding: 1.15rem; }
+    .learning ul { margin-bottom: 0; }
+    .chapter { min-width: 0; margin-bottom: .6rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); overflow: clip; }
+    summary { cursor: pointer; }
+    .chapter > summary { display: flex; align-items: center; gap: .7rem; padding: .85rem 1rem; list-style: none; font-size: clamp(1rem, 2vw, 1.16rem); font-weight: 700; color: var(--brown); }
+    .chapter > summary::-webkit-details-marker { display: none; }
+    .chapter > summary::after { content: ""; width: .54rem; height: .54rem; margin-left: auto; flex: 0 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+    .chapter[open] > summary { background: #f8eee9; border-bottom: 1px solid var(--line); }
+    .chapter[open] > summary::after { transform: rotate(225deg); }
+    .chapter > summary:focus-visible { outline-offset: -4px; }
+    .section-number { flex: 0 0 auto; font-size: .9rem; font-weight: 600; }
+    .body { min-width: 0; padding: .3rem clamp(1rem, 3vw, 1.5rem) 1.15rem; }
+    .body > p, .report-chapter > p { max-width: 78ch; }
+    .plain-list { display: grid; gap: .55rem; }
+    .plain-list > div { padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .55rem; background: #f9f1f6; }
+    .plain-list dt { margin-top: 0; color: var(--brown); }
+    .plain-list dd { margin-top: .15rem; }
+    .report-chapter > .chapter { margin-top: .85rem; }
+    ul, ol { padding-left: 1.35rem; }
+    li + li { margin-top: .3rem; }
+    .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+    .flow > div { padding: .6rem .7rem; border: 1px solid var(--line); border-radius: .55rem; background: #f9f1f6; }
+    .flow > div p { margin-top: .25rem; }
+    dl { margin-block: .8rem; }
+    dt { margin-top: .65rem; font-weight: 700; }
+    dd { margin-inline-start: 0; }
+    code { font: .9em/1.5 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    #how-it-works :is(.flow, dt) code, #how-it-works .file-name { font-weight: 700; }
+    pre { margin: .35rem 0 0; padding: .7rem; border-radius: .55rem; background: #f5eaf0; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .inspector { margin-top: 1rem; padding: .85rem; border: 1px solid var(--line); border-radius: .7rem; }
+    .inspector label { font-weight: 700; }
+    select { margin-inline: .35rem; padding: .35rem .5rem; border: 1px solid var(--brown); border-radius: .4rem; background: var(--paper); color: var(--ink); font: inherit; }
+    .exchange { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+    .reference-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .45rem; padding: 0; margin: .6rem 0 0; list-style: none; }
+    .reference-links li { margin: 0; }
+    .reference-links a { display: block; height: 100%; padding: .45rem .65rem; border: 1px solid var(--line); border-radius: .45rem; background: #f9f1f6; text-decoration: none; overflow-wrap: anywhere; }
+    .reference-links a:hover { background: var(--cream); }
+    @media (max-width: 48rem) {
+      .report-layout { grid-template-columns: minmax(0, 1fr); }
+      .report-sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+      .report-sidebar ol { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .report-sidebar a { height: 100%; font-size: .9rem; line-height: 1.35; }
+      .report-chapter { scroll-margin-top: 11rem; }
+    }
+    @media (max-width: 42rem) {
+      .hero, .exchange, .flow { grid-template-columns: minmax(0, 1fr); }
+      .hero img { min-height: 0; height: auto; aspect-ratio: 2 / 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <span class="wordmark">Skins</span>
+      <a href="#report">Report contents</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="report-title">
+      <div class="hero-copy">
+        <h1 id="report-title">Back-End Development Report</h1>
+        <p>How the Skins shop gets its products, saves changes, and keeps its prices up to date.</p>
+        <div class="hero-links">
+          <a class="shop-link" href="./index.html">Open Skins website</a>
+          <a id="browse-shop" href="./shop.html">View product catalogue</a>
+        </div>
+      </div>
+      <img src="./img/na.png" alt="" width="1672" height="941">
+    </section>
+
+    <section id="report" class="report-frame" aria-labelledby="contents-heading">
+      <h2 id="contents-heading">Report contents</h2>
+      <div class="report-layout">
+        <nav class="report-sidebar" aria-label="Report sections">
+          <ol>
+            <li><a href="#databases"><span class="section-number">1.</span> Database comparison</a></li>
+            <li><a href="#backend"><span class="section-number">2.</span> Back-end comparison</a></li>
+            <li><a href="#how-it-works"><span class="section-number">3.</span> How the back end works</a></li>
+            <li><a href="#crud"><span class="section-number">4.</span> CRUD operations and test results</a></li>
+            <li><a href="#security"><span class="section-number">5.</span> Security review</a></li>
+            <li><a href="#ux-ui"><span class="section-number">6.</span> UX and UI changes</a></li>
+          </ol>
+        </nav>
+
+        <div class="report-panels">
+          <section class="report-chapter" id="databases">
+            <h3>Database comparison</h3>
+            <p>Think of the database as the shop’s product list. Each product gets a row with its name, price, category, stock, and where to find its photo.</p>
+            <dl class="plain-list">
+              <div><dt>SQLite · Our choice</dt><dd>It saves the whole list in one file. That’s simple to set up for four products. Several people can browse at once, and the database saves changes one at a time.</dd></div>
+              <div><dt>PostgreSQL</dt><dd>It also keeps products in rows. It would make sense if many staff members were changing stock at once or several copies of the shop needed the same data. It needs its own database service.</dd></div>
+              <div><dt>MongoDB</dt><dd>It lets different products store different kinds of information. That’s useful for a very varied shop. Our serum and lotion already need the same set of details, so a simple table suits us.</dd></div>
+            </dl>
+          </section>
+
+          <section class="report-chapter" id="backend">
+            <h3>Back-end comparison</h3>
+            <p>The back end is the part that answers the browser when someone opens the shop or saves a change.</p>
+            <dl class="plain-list">
+              <div><dt>Node.js + Express · Our choice</dt><dd>Node.js lets us use JavaScript on the server. Express helps the server send back pages, photos, or products. We could keep the homepage we already had and use the same language for the shop and server.</dd></div>
+              <div><dt>Next.js</dt><dd>It helps build pages with React, which breaks a page into reusable pieces. It could also answer product requests. Using it for this shop would mean learning a new way to build pages.</dd></div>
+              <div><dt>Python + Flask</dt><dd>Flask could do the same server work in Python. We would use one language for the server and JavaScript for the existing shop.</dd></div>
+            </dl>
+          </section>
+
+          <section class="report-chapter" id="how-it-works">
+            <h3>How the back end works</h3>
+            <p>When we checked the Skins shop, it showed <strong>Hydrating Serum at £18.00</strong>. Here’s how that price got onto the screen.</p>
+            <div class="flow" aria-label="What happens when the shop opens">
+              <div><strong>1. The shop asks</strong><p><code>shop.js</code> asks the server for the product list.</p></div>
+              <div><strong>2. The server looks it up</strong><p><code>server.js</code> asks <code>database.js</code> to read the saved products, then sends them back.</p></div>
+              <div><strong>3. The browser shows it</strong><p><code>shop.js</code> uses the reply to display the serum’s photo, name, and price.</p></div>
+            </div>
+            <p>When you edit a price, the browser sends the new value to the server. The server checks that you can make the change, then saves it. The next person to open the shop sees the saved price.</p>
+            <h4>What the files do</h4>
+            <dl>
+              <dt id="file-package"><code>package.json</code></dt><dd>Lists the tools the project uses and how to start it. A second file, <code class="file-name">package-lock.json</code>, keeps track of the exact versions of those tools.</dd>
+              <dt id="file-server"><code>server.js</code></dt><dd>Starts the server, answers the browser’s requests, and checks who can edit products.</dd>
+              <dt id="file-database"><code>database.js</code></dt><dd>Opens the product list and handles reading and saving. The list is stored in <code class="file-name">data/skins.sqlite</code> on this computer.</dd>
+              <dt id="file-product"><code>product.js</code></dt><dd>Checks product details before they’re saved. For example, it refuses a negative price.</dd>
+              <dt id="file-render"><code>render.yaml</code></dt><dd>Records the earlier Render hosting setup. It says how to start the server and where to keep the product file.</dd>
+            </dl>
+            <details class="chapter">
+              <summary>See what the product data looks like</summary>
+              <div class="body">
+                <p>The browser asks for the list at <code>/api/products</code>. That address is part of the API, the set of requests the server understands. The reply uses JSON, a text format that pairs each detail with its value. In the saved serum record, <code>1800</code> means 1,800 pence, which the shop shows as £18.00.</p>
+                <pre><code>{
+  "name": "Hydrating Serum",
+  "category": "Serum",
+  "pricePence": 1800,
+  "stock": 0
+}</code></pre>
+              </div>
+            </details>
+            <details class="chapter" id="running-locally">
+              <summary>How to open the shop on this computer</summary>
+              <div class="body">
+                <p>For a fresh copy from GitHub, open PowerShell in the project folder and run these commands. The first installs the tools the shop uses. The second copies the four Skins products from <code class="file-name">catalogue.json</code> into an empty database.</p>
+                <pre><code>npm.cmd ci
+npm.cmd run import:products -- catalogue.json</code></pre>
+                <p>Run <code>npm.cmd start</code> and open the shop address that appears. To see this report through the same server, replace <code class="file-name">shop.html</code> in the address with <code class="file-name">backend-report.html</code>.</p>
+              </div>
+            </details>
+            <h4>How the shop keeps products after a restart</h4>
+            <p>A saved change stays in the SQLite file even when the shop is closed. For the online shop, the plan is to put that file on a disk that Render keeps between restarts.</p>
+            <details class="chapter">
+              <summary>See the hosting setup</summary>
+              <div class="body">
+                <p>GitHub Pages publishes the homepage, this report, and a shop page that reads the saved copy of the four products from <code class="file-name">catalogue.json</code>.</p>
+                <p>The live database shop uses <code class="file-name">server.js</code> to read and save products in SQLite. We tested that setup and a restart on this computer. Hosting the live database, checking it on two devices, and testing a restart on the host are still to do.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="report-chapter" id="crud">
+            <h3>CRUD operations and test results</h3>
+            <p>CRUD is short for the four things you can do with a product. We tested them with <strong>Assignment Hydrating Serum</strong>, a product saved in a separate test database.</p>
+            <dl class="plain-list">
+              <div><dt>Create · Add a product</dt><dd>We added the test serum at £14.99 with five in stock.</dd></div>
+              <div><dt>Read · Look up a product</dt><dd>We asked for the serum using its assigned number and got the details we’d entered.</dd></div>
+              <div><dt>Update · Change a product</dt><dd>We set the price to £17.99 and stock to zero. Both changes were still there after restarting the server.</dd></div>
+              <div><dt>Delete · Remove a product</dt><dd>We removed the test serum. We looked for it again after restarting, and it was still gone.</dd></div>
+            </dl>
+            <details class="chapter">
+              <summary>See the exact requests and test results</summary>
+              <div class="body">
+                <p>A request is what the browser asks for. A response is what the server sends back. The status code is a number that tells us what happened, such as <code>201</code> when a new product has been saved.</p>
+                <div class="inspector">
+                  <label for="operation">Choose an operation</label>
+                  <select id="operation">
+                    <option value="create">Create</option>
+                    <option value="read">Read</option>
+                    <option value="update">Update</option>
+                    <option value="remove">Delete</option>
+                  </select>
+                  <p id="operation-result" role="status">201 Created. SQLite assigned the new product ID 1.</p>
+                  <div class="exchange">
+                    <div><h4>Request</h4><pre><code id="example-request">POST /api/products</code></pre></div>
+                    <div><h4>Response</h4><pre><code id="example-response">201 Created</code></pre></div>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <details class="chapter">
+              <summary>How to see a request in the browser</summary>
+              <div class="body">
+                <ol>
+                  <li>Open the shop in <strong>Edge</strong> or <strong>Chrome</strong>. Right-click the page and choose <strong>Inspect</strong>. A panel opens inside the browser.</li>
+                  <li>Click the <strong>Network</strong> tab in that panel and refresh the shop. Choose <strong>Fetch/XHR</strong> to show requests for data, such as the product list.</li>
+                  <li>Click <code>products</code>. Look under <strong>Headers</strong> for the status code and under <strong>Response</strong> for the product list. When you save a product, <strong>Payload</strong> shows the details you sent.</li>
+                </ol>
+                <p>The server keeps its own list of requests. One line from our test was <code>POST /api/products 201 31ms</code>. It says the server saved a new product in 31 milliseconds.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="report-chapter" id="security">
+            <h3>Security review</h3>
+            <dl class="plain-list">
+              <div><dt>Check product details before saving</dt><dd>A price can’t be negative and stock has to be a whole number. The server checks these rules every time someone tries to save a product.</dd></div>
+              <div><dt>Keep editing on this computer</dt><dd>Visitors to the planned online shop can browse products. Product editing is available on the local shop, and the server checks every attempt to change a product.</dd></div>
+              <div><dt>Keep the product file private</dt><dd>The browser can ask for a product list. The database file itself stays in a private folder on the server.</dd></div>
+              <div><dt>Slow down too many requests</dt><dd>We added a limit of 120 requests in a minute from one address. If that address reaches the limit, the server asks it to wait.</dd></div>
+              <div><dt>Keep a record of what happened</dt><dd>We added server logs that show when a request happened and whether it worked. The logs leave out the product details.</dd></div>
+            </dl>
+            <details class="chapter">
+              <summary>See what the security tests proved</summary>
+              <div class="body">
+                <ul>
+                  <li>Negative prices, fractional stock, unknown fields, unapproved image paths, and broken JSON returned <code>400</code>. Sending more than the 8 KB limit returned <code>413</code>. The database receives product values separately from its commands.</li>
+                  <li>In production mode, creating, changing, or removing a product returned <code>403</code>, which means the server refused permission. The local server also refused changes marked as coming from a different site or a proxy.</li>
+                  <li>Trying to open the database or <code>.env</code> through the browser returned <code>404</code>. The server also refused to start with the database inside the public folder or with the production database path missing.</li>
+                  <li>Request 121 returned <code>429</code> with a <code>Retry-After</code> header. A second simulated address could still get the product list.</li>
+                  <li>The status in the server log matched the reply from the local test. The saved product fields stayed out of the log.</li>
+                </ul>
+                <p>This version runs without passwords or API keys. The project also keeps the local database and private settings files such as <code>.env</code> out of Git.</p>
+                <p>The plan is to copy products to Render through its account-protected command window. Adding online editing later would require an admin sign-in and a permission check for every change.</p>
+              </div>
+            </details>
+          </section>
+
+          <section class="report-chapter" id="ux-ui">
+            <h3>UX and UI changes</h3>
+            <p><strong>UI</strong> means what you see and click. <strong>UX</strong> means how easy it is to get something done.</p>
+            <ul>
+              <li>The shop uses the colours and photos from the original homepage.</li>
+              <li>Choose <strong>Serums</strong> to see only the serum products. The shop tells you how many match.</li>
+              <li>On the local shop, <strong>Manage products</strong> opens a short form. Save a change to update the card on the same page.</li>
+              <li>If the shop is loading or a change fails, it displays a message so you know what happened.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning" id="learning" aria-labelledby="learning-heading">
+      <h2 id="learning-heading">7. What I learned</h2>
+      <ul>
+        <li>When I click <strong>Save changes</strong> in the <strong>Manage products</strong> area of the shop page, <code>server.js</code> checks the changes and the database saves them if they’re valid.</li>
+        <li>When <code>database.js</code> saves a new product price, visitors see it on the product card after refreshing the shop page.</li>
+        <li>I learned how to see what the shop page sends and receives in <strong>Edge</strong> or <strong>Chrome</strong>. I right-click the shop page, choose <strong>Inspect</strong>, and click the <strong>Network</strong> tab in the panel that opens. After refreshing the page, I can click <strong>products</strong> to see the list <code>server.js</code> sent back.</li>
+      </ul>
+    </section>
+
+    <details class="chapter" id="references">
+      <summary>Documentation and project files</summary>
+      <div class="body">
+        <h3>Documentation</h3>
+        <ul class="reference-links">
+          <li><a href="https://www.sqlite.org/whentouse.html">SQLite use cases</a></li>
+          <li><a href="https://www.postgresql.org/docs/current/tutorial-arch.html">PostgreSQL architecture</a></li>
+          <li><a href="https://www.mongodb.com/docs/manual/data-modeling/">MongoDB data models</a></li>
+          <li><a href="https://nodejs.org/learn/getting-started/introduction-to-nodejs">What Node.js does</a></li>
+          <li><a href="https://expressjs.com/en/guide/routing/">Express routes</a></li>
+          <li><a href="https://nextjs.org/docs">Next.js documentation</a></li>
+          <li><a href="https://flask.palletsprojects.com/en/stable/quickstart/">Flask quickstart</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON">JSON basics</a></li>
+          <li><a href="https://docs.npmjs.com/cli/configuring-npm/package-json">package.json reference</a></li>
+          <li><a href="https://render.com/docs/blueprint-spec">Render settings</a></li>
+          <li><a href="https://render.com/docs/disks">Persistent disks</a></li>
+          <li><a href="https://developer.chrome.com/docs/devtools/network/">Browser Network tab</a></li>
+          <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status">HTTP status codes</a></li>
+          <li><a href="https://expressjs.com/en/advanced/best-practice-security.html">Express security</a></li>
+          <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">Safe SQL queries</a></li>
+          <li><a href="https://express-rate-limit.mintlify.app/reference/configuration">Rate limit settings</a></li>
+        </ul>
+        <h3>Project files</h3>
+        <p>Open the report from the project folder to follow links to the local files.</p>
+        <ul class="reference-links">
+          <li><a href="#file-package" data-local-file="../package.json"><code>package.json</code></a></li>
+          <li><a href="#file-package" data-local-file="../package-lock.json"><code>package-lock.json</code></a></li>
+          <li><a href="#file-server" data-local-file="../server.js"><code>server.js</code></a></li>
+          <li><a href="#file-database" data-local-file="../database.js"><code>database.js</code></a></li>
+          <li><a href="#file-product" data-local-file="../product.js"><code>product.js</code></a></li>
+          <li><a href="#file-render" data-local-file="../render.yaml"><code>render.yaml</code></a></li>
+          <li><a href="#running-locally" data-local-file="../catalogue.json"><code>catalogue.json</code></a></li>
+          <li><a href="./shop.js"><code>public/shop.js</code></a></li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <script>
+    const testedProduct = {
+      name: 'Assignment Hydrating Serum',
+      category: 'Serum',
+      description: 'A product used for the database verification.',
+      pricePence: 1499,
+      stock: 5,
+      imagePath: '/img/serum.png',
+      imageAlt: 'A hydrating serum bottle',
+    }
+    const savedProduct = { id: 1, ...testedProduct }
+    const update = { pricePence: 1799, stock: 0 }
+    const json = record => JSON.stringify(record, null, 2)
+    const examples = {
+      create: {
+        request: 'POST /api/products\nContent-Type: application/json\n\n' + json(testedProduct),
+        response: '201 Created\nLocation: /api/products/1\n\n' + json(savedProduct),
+        result: '201 Created. SQLite assigned the new product ID 1.',
+      },
+      read: {
+        request: 'GET /api/products/1',
+        response: '200 OK\n\n' + json(savedProduct),
+        result: '200 OK. The server returned the same row from SQLite.',
+      },
+      update: {
+        request: 'PATCH /api/products/1\nContent-Type: application/json\n\n' + json(update),
+        response: '200 OK\n\n' + json({ ...savedProduct, ...update }),
+        result: '200 OK. The changes were still present after a restart.',
+      },
+      remove: {
+        request: 'DELETE /api/products/1',
+        response: '204 No Content\n\nThe response body was empty.',
+        result: '204 No Content. A later GET returned 404 because the row was gone.',
+      },
+    }
+    const operation = document.querySelector('#operation')
+    function showRequest() {
+      const example = examples[operation.value]
+      document.querySelector('#example-request').textContent = example.request
+      document.querySelector('#example-response').textContent = example.response
+      document.querySelector('#operation-result').textContent = example.result
+    }
+    operation.addEventListener('change', showRequest)
+    showRequest()
+
+    if (location.protocol === 'file:') {
+      for (const link of document.querySelectorAll('[data-local-file]')) {
+        link.href = link.dataset.localFile
+      }
+      const shopLink = document.querySelector('#browse-shop')
+      shopLink.href = '#running-locally'
+      shopLink.textContent = 'How to open the product catalogue'
+    }
+
+    const chapterLinks = document.querySelectorAll('.report-sidebar a')
+    function showChapter(hash) {
+      const target = document.getElementById(hash.slice(1))
+      const chapter = target?.closest('.report-chapter')
+      if (!chapter) return
+      const details = target.closest('details')
+      if (details) details.open = true
+
+      for (const link of chapterLinks) {
+        const panel = document.getElementById(link.hash.slice(1))
+        panel.hidden = panel !== chapter
+        if (panel === chapter) link.setAttribute('aria-current', 'location')
+        else link.removeAttribute('aria-current')
+      }
+    }
+
+    for (const link of document.querySelectorAll('a[href^="#"]')) {
+      link.addEventListener('click', () => showChapter(link.hash))
+    }
+    window.addEventListener('hashchange', () => showChapter(location.hash || '#databases'))
+    showChapter('#databases')
+    showChapter(location.hash)
+  </script>
+</body>
+</html>

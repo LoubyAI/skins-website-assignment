@@ -3,9 +3,10 @@ import { openCatalogue } from '../database.js'
 import { validateProduct } from '../product.js'
 
 try {
-  const input = JSON.parse(readFileSync(0, 'utf8'))
+  const source = process.argv[2] || 0
+  const input = JSON.parse(readFileSync(source, 'utf8'))
   if (!Array.isArray(input) || input.length === 0) {
-    throw new Error('Paste a JSON list containing at least one product from /api/products.')
+    throw new Error('Provide a JSON list containing at least one product.')
   }
   const products = input.map((record, index) => {
     try {

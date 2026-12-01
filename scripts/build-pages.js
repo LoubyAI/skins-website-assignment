@@ -18,14 +18,11 @@ await cp(new URL('../public/', import.meta.url), storefront, { recursive: true }
 const shopPath = join(storefront, 'shop.html')
 const shop = await readFile(shopPath, 'utf8')
 const body = '<body class="store-page">'
-const toolbar = '<div class="catalogue-toolbar">'
-if (!shop.includes(body) || !shop.includes(toolbar)) {
+if (!shop.includes(body)) {
   throw new Error('Could not configure the GitHub Pages copy of the shop.')
 }
 
-const pagesShop = shop
-  .replace(body, '<body class="store-page" data-catalogue-url="./catalogue.json">')
-  .replace(toolbar, '<p class="store-status">GitHub Pages shows a copy of the saved product list. <a href="../">View the database report</a>.</p>\n      ' + toolbar)
+const pagesShop = shop.replace(body, '<body class="store-page" data-catalogue-url="./catalogue.json">')
 
 await writeFile(shopPath, pagesShop)
 await writeFile(join(storefront, 'catalogue.json'), JSON.stringify(products, null, 2) + '\n')

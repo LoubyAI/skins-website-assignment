@@ -13,6 +13,7 @@ const save = form.querySelector('[type="submit"]')
 const remove = document.querySelector('#delete-product')
 const editorStatus = document.querySelector('#editor-status')
 const api = '/api/products'
+const catalogueUrl = document.body.dataset.catalogueUrl
 const pounds = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' })
 let products = []
 
@@ -47,7 +48,7 @@ function showProducts() {
 
 async function loadProducts() {
   try {
-    const response = await fetch(api)
+    const response = await fetch(catalogueUrl ?? api)
     if (response.status === 429) {
       catalogueStatus.textContent = (await response.json()).error
       return
@@ -55,7 +56,7 @@ async function loadProducts() {
     if (!response.ok) throw new Error('The catalogue request failed.')
     products = await response.json()
     categoryFilter.disabled = false
-    if (response.headers.get('X-Product-Editing') === 'enabled') {
+    if (!catalogueUrl && response.headers.get('X-Product-Editing') === 'enabled') {
       manage.hidden = false
       showChoices()
       setBusy(false)

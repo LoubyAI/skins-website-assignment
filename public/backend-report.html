@@ -172,7 +172,7 @@
               <dt id="file-server"><code>server.js</code></dt><dd>Starts the server, answers the browser’s requests, and checks who can edit products.</dd>
               <dt id="file-database"><code>database.js</code></dt><dd>Opens the product list and handles reading and saving. The list is stored in <code class="file-name">data/skins.sqlite</code> on this computer.</dd>
               <dt id="file-product"><code>product.js</code></dt><dd>Checks product details before they’re saved. For example, it refuses a negative price.</dd>
-              <dt id="file-render"><code>render.yaml</code></dt><dd>Gives instructions to Render, the service we plan to use to put Skins online. It says how to start the server and where to keep the product file.</dd>
+              <dt id="file-render"><code>render.yaml</code></dt><dd>Records the earlier Render hosting setup. It says how to start the server and where to keep the product file.</dd>
             </dl>
             <details class="chapter">
               <summary>See what the product data looks like</summary>
@@ -200,8 +200,8 @@ npm.cmd run import:products -- catalogue.json</code></pre>
             <details class="chapter">
               <summary>See the hosting setup</summary>
               <div class="body">
-                <p>On Render, <code>npm ci</code> installs the tools listed in <code class="file-name">package-lock.json</code> and <code>npm start</code> opens the server. A setting called <code>DB_PATH</code> points to <code class="file-name">/var/data/skins.sqlite</code> on the persistent disk.</p>
-                <p>After deploying, run <code>npm run import:products -- catalogue.json</code> in Render’s Shell to load the four products. We tested a restart on this computer. Putting the shop online, checking it on two devices, and restarting the online shop are still to do.</p>
+                <p>GitHub Pages publishes the homepage, this report, and a shop page that reads the saved copy of the four products from <code class="file-name">catalogue.json</code>.</p>
+                <p>The live database shop uses <code class="file-name">server.js</code> to read and save products in SQLite. We tested that setup and a restart on this computer. Hosting the live database, checking it on two devices, and testing a restart on the host are still to do.</p>
               </div>
             </details>
           </section>

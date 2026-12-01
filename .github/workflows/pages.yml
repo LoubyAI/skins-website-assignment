@@ -45,7 +45,7 @@ jobs:
           site_url="${PAGE_URL%/}"
           {
             printf '### Skins website\n\n'
-            printf -- '- [Skins homepage](%s/)\n' "$site_url"
-            printf -- '- [Product catalogue](%s/shop.html)\n' "$site_url"
-            printf -- '- [Interactive database report](%s/backend-report.html)\n' "$site_url"
+            printf -- '- [Assignment front page and interactive report](%s/)\n' "$site_url"
+            printf -- '- [Skins homepage](%s/skins/)\n' "$site_url"
+            printf -- '- [Product catalogue](%s/skins/shop.html)\n' "$site_url"
           } >> "$GITHUB_STEP_SUMMARY"
